@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi Valentín?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .container {
+            background-color: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #ff4d4d; }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Transición suave para el crecimiento */
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 20px; /* Tamaño inicial */
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¿Te quieres casar conmigo? </h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="yesSelected()">Sí</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 20;
+        let noClicks = 0;
+
+        function yesSelected() {
+            alert("¡!");
+            document.body.innerHTML = "<h1>¡Te amo! </h1>";
+        }
+
+        function moveNoButton() {
+            // Aumentar el tamaño del botón Sí
+            yesSize += 20;
+            document.getElementById('yesBtn').style.fontSize = yesSize + 'px';
+            document.getElementById('yesBtn').style.padding = (10 + yesSize/5) + 'px';
+
+            // Cambiar el texto del botón No
+            let noBtn = document.getElementById('noBtn');
+            noClicks++;
+            if(noClicks === 1) noBtn.innerText = "¿Estás seguro?";
+            if(noClicks === 2) noBtn.innerText = "¡Piénsalo bien!";
+            if(noClicks === 3) noBtn.innerText = "¡No puedes decir que no!";
+            if(noClicks >= 4) {
+                noBtn.innerText = "POR FIII";
+            }
+        }
+    </script>
+</body>
+</html>
